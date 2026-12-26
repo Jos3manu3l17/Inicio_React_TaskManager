@@ -1,31 +1,35 @@
+import { useState } from 'react';
 import './App.css';
 
 import Header from './components/Header';
 import TaskForm from './components/TaskForm';
 import TaskList from './components/TaskList';
+import TareasIniciales from './components/Items';
 
-// Datos iniciales de nuestra aplicación
-const tareasIniciales = [
-    {
-        id: 1,
-        titulo: "Estudiar componentes de React",
-        completada: true
-    },
-    {
-        id: 2,
-        titulo: "Aprender el funcionamiento de Props",
-        completada: false
-    },
-    {
-        id: 3,
-        titulo: "Practicar useState",
-        completada: false
-    }
-];
 
 function App() {
 
+    // Estado principal de las tareas
+    const [tareas, setTareas] = useState(TareasIniciales);
+
+    // Registrar una nueva tarea
+    function agregarTarea(titulo) {
+
+        const nuevaTarea = {
+            id: Date.now(),
+            titulo: titulo,
+            completada: false
+        };
+
+        setTareas((tareasActuales) => [
+            ...tareasActuales,
+            nuevaTarea
+        ]);
+
+    }
+
     return (
+
         <main className="contenedor">
 
             <Header
@@ -33,11 +37,16 @@ function App() {
                 subtitulo="Organiza y administra tus actividades"
             />
 
-            <TaskForm />
+            <TaskForm
+                onAgregar={agregarTarea}
+            />
 
-            <TaskList tareas={tareasIniciales} />
+            <TaskList
+                tareas={tareas}
+            />
 
         </main>
+
     );
 
 }
